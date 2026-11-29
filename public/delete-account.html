@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Solicitud de Eliminación de Cuenta y Datos | RVTER</title>
-  <meta name="description" content="Formulario público para solicitar la eliminación definitiva de cuenta y purga de datos personales en RVTER conforme a las normativas de Apple App Store y Google Play."   <link rel="icon" type="image/svg+xml" href="/assets/RVTER_wordmark.svg" />
+  <meta name="description" content="Cómo solicitar la eliminación de tu cuenta y de tus datos personales en RVTER." />
+  <link rel="icon" type="image/svg+xml" href="/assets/RVTER_wordmark.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -290,87 +291,24 @@
       Conforme a las directrices de Apple (Guideline 5.1.1(v)) y la Política de Seguridad de Datos de Google Play, cualquier usuario registrado en <strong>RVTER</strong> puede solicitar la supresión total de su cuenta y el borrado de sus datos personales.
     </p>
 
-    <!-- Success Message Banner -->
-    <div id="successBanner" class="alert-success">
-      <h3>✅ Solicitud Registrada con Éxito</h3>
-      <p id="successMessage">
-        Hemos recibido tu requerimiento de eliminación de cuenta. Tu solicitud será procesada en un lapso no mayor a 72 horas hábiles tras verificar la ausencia de fletes activos o fondos en custodia. Te hemos enviado un correo de confirmación.
-      </p>
-    </div>
+    <div class="info-grid" style="margin-bottom: 24px;">
+      <div class="info-card">
+        <h3 style="color: #2DA933;">📱 Desde la aplicación</h3>
+        <ul>
+          <li>Abre RVTER e inicia sesión.</li>
+          <li>Ve a <strong>Perfil</strong> y pulsa <strong>Eliminar Cuenta y Datos Personales</strong>.</li>
+          <li>Confirma. La cuenta se elimina de inmediato.</li>
+          <li>Si cambiaste de teléfono, instala RVTER de nuevo e inicia sesión con tu mismo número: después sigue los mismos pasos.</li>
+        </ul>
+      </div>
 
-    <div class="form-card" id="formContainer">
-      <form id="deleteAccountForm" onsubmit="handleDeleteSubmit(event)">
-        
-        <div class="form-row">
-          <div class="form-group">
-            <label class="form-label" for="docId">Cédula de Identidad o RIF *</label>
-            <input 
-              type="text" 
-              id="docId" 
-              name="docId" 
-              class="form-input" 
-              placeholder="Ej: V-12345678 o J-123456789" 
-              required 
-            />
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="phone">Número de Teléfono Registrado *</label>
-            <input 
-              type="tel" 
-              id="phone" 
-              name="phone" 
-              class="form-input" 
-              placeholder="Ej: 04141234567" 
-              required 
-            />
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="email">Correo Electrónico Asociado *</label>
-          <input 
-            type="email" 
-            id="email" 
-            name="email" 
-            class="form-input" 
-            placeholder="correo@ejemplo.com" 
-            required 
-          />
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="reason">Motivo de la Solicitud (Opcional)</label>
-          <select id="reason" name="reason" class="form-select">
-            <option value="no_longer_needed">Ya no requiero servicios de transporte o fletes</option>
-            <option value="privacy_concerns">Preferencia de privacidad / borrado de datos</option>
-            <option value="changing_fleet">Cambio o venta de unidad de carga / camión</option>
-            <option value="duplicate_account">Cuenta duplicada o error de registro</option>
-            <option value="other">Otro motivo</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="notes">Comentarios o Detalles Adicionales</label>
-          <textarea 
-            id="notes" 
-            name="notes" 
-            rows="3" 
-            class="form-textarea" 
-            placeholder="Indica cualquier detalle relevante sobre tu cuenta..."
-          ></textarea>
-        </div>
-
-        <div class="checkbox-container">
-          <input type="checkbox" id="confirmTerms" name="confirmTerms" required />
-          <label class="checkbox-text" for="confirmTerms">
-            <strong>Confirmo que no tengo fletes en curso ni fondos retenidos en custodia de pago.</strong> Entiendo que la eliminación de cuenta es irrevocable y ocasionará la pérdida permanente de mi historial, reputación (estrellas) y credenciales de acceso.
-          </label>
-        </div>
-
-        <button type="submit" class="btn-submit" id="submitBtn">
-          <span>Solicitar Eliminación Definitiva de Cuenta</span>
-        </button>
-      </form>
+      <div class="info-card">
+        <h3 style="color: #2DA933;">⚠️ Antes de eliminar</h3>
+        <ul>
+          <li>No debes tener fletes ni operaciones en curso, ni pagos reservados pendientes. Si los tienes, la aplicación no permite eliminar la cuenta hasta que terminen.</li>
+          <li>La eliminación es irrevocable: se pierde el historial, la reputación (estrellas) y el acceso.</li>
+        </ul>
+      </div>
     </div>
 
     <!-- Informational Cards -->
@@ -411,44 +349,6 @@
     </div>
   </footer>
 
-  <script>
-    async function handleDeleteSubmit(e) {
-      e.preventDefault();
-      const submitBtn = document.getElementById('submitBtn');
-      const formContainer = document.getElementById('formContainer');
-      const successBanner = document.getElementById('successBanner');
-      const successMessage = document.getElementById('successMessage');
-      
-      const docId = document.getElementById('docId').value.trim();
-      const phone = document.getElementById('phone').value.trim();
-      const email = document.getElementById('email').value.trim();
-      const reason = document.getElementById('reason').value;
-      const notes = document.getElementById('notes').value.trim();
-
-      submitBtn.disabled = true;
-      submitBtn.innerHTML = '<span>Procesando solicitud...</span>';
-
-      try {
-        const response = await fetch('/api/auth/request-delete-account', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ docId, phone, email, reason, notes })
-        });
-        const data = await response.json();
-        
-        formContainer.style.display = 'none';
-        successBanner.style.display = 'block';
-        if (data.message) {
-          successMessage.textContent = data.message;
-        }
-      } catch (err) {
-        // En caso de que el backend no esté en ejecución o esté desconectado (modo estático), proveer respuesta clara de fallback
-        formContainer.style.display = 'none';
-        successBanner.style.display = 'block';
-        successMessage.innerHTML = 'Tu solicitud para <strong>' + docId + '</strong> ha sido formulada. Si deseas acelerar la tramitación inmediata, puedes remitir un correo electrónico a <a href="mailto:legal@rvterapp.com" style="color: #2DA933;">legal@rvterapp.com</a> o <a href="mailto:soporte@rvterapp.com" style="color: #2DA933;">soporte@rvterapp.com</a> con tu Cédula/RIF y número telefónico registrado.';
-      }
-    }
-  </script>
 
 </body>
 </html>
