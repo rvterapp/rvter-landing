@@ -59,12 +59,12 @@ export const USER_STEPS: StepItem[] = [
   },
   {
     number: '03',
-    title: 'Custodia C2P (Pago Previo al Viaje)',
-    shortDesc: 'Pagas antes de iniciar. El transportista solo busca la carga cuando los fondos están en custodia.',
-    fullDesc: 'Pagas de forma segura vía Pago Móvil C2P o transferencia bancaria antes de iniciar. Únicamente cuando el dinero está confirmado en custodia neutral, el transportista acude a buscar la carga e inicia el viaje; nunca se busca la carga sin antes tener el pago en custodia garantizado.',
+    title: 'Activación por Orden de Servicio',
+    shortDesc: 'Pagas la Orden de Servicio antes de iniciar. El transportista solo busca la carga con la orden confirmada.',
+    fullDesc: 'Pagas tu Orden de Servicio vía Pago Móvil o transferencia bancaria antes de iniciar. Únicamente cuando la Orden de Servicio está confirmada y activa en RVTER, el transportista acude a buscar la carga e inicia el viaje; nunca se busca la carga sin una Orden de Servicio pagada.',
     icon: 'ShieldCheck',
-    badge: 'Pago Previo al Viaje',
-    highlight: 'El transportista solo busca la carga tras confirmar el dinero en custodia'
+    badge: 'Activación de Orden',
+    highlight: 'El transportista solo busca la carga tras confirmarse la Orden de Servicio'
   },
   {
     number: '04',
@@ -79,7 +79,7 @@ export const USER_STEPS: StepItem[] = [
     number: '05',
     title: 'Entrega en Destino y Código de Liberación',
     shortDesc: 'Verifica la mercancía en destino, suministra el código de entrega y libera los fondos.',
-    fullDesc: 'Al recibir la carga a satisfacción o certificar la faena en destino o almacén, entregas el código de entrega de seguridad. Al validarlo en la app, los fondos en custodia de pago se transfieren de forma irrevocable al transportista.',
+    fullDesc: 'Al recibir la carga a satisfacción o certificar la faena en destino o almacén, entregas el código de entrega de seguridad. Al validarlo en la app, se procesa la liquidación de la Orden de Servicio al transportista.',
     icon: 'CheckCircle2',
     badge: 'Liberación Inmediata',
     highlight: 'Código de entrega en destino y liquidación bancaria instantánea'
@@ -108,12 +108,12 @@ export const DRIVER_STEPS: StepItem[] = [
   },
   {
     number: '03',
-    title: 'Garantía de Pago Previo y Modo Cabina',
-    shortDesc: 'Cero riesgos: nunca buscas la carga sin antes tener el pago en custodia garantizado.',
-    fullDesc: 'Antes de mover tu unidad o acudir al origen, tienes la certeza de que el cliente depositó el flete en Custodia C2P. El transportista acude a buscar la carga y comienza el viaje únicamente cuando el dinero está en custodia; nunca vas a buscar la carga sin el pago previamente resguardado. Además, accedes a tu hoja de ruta con tu PIN de Cabina temporal.',
+    title: 'Orden de Servicio Pagada y Modo Cabina',
+    shortDesc: 'Cero riesgos: nunca buscas la carga sin antes tener la Orden de Servicio pagada.',
+    fullDesc: 'Antes de mover tu unidad o acudir al origen, tienes la certeza de que el cliente pagó la Orden de Servicio en RVTER. El transportista acude a buscar la carga y comienza el viaje únicamente cuando la Orden de Servicio está activa; además, accedes a tu hoja de ruta con tu PIN de Cabina temporal.',
     icon: 'BadgeDollarSign',
-    badge: 'Cobro Garantizado Previo a Cargar',
-    highlight: 'Solo buscas la carga y viajas con los fondos confirmados en custodia'
+    badge: 'Orden Pagada Previo a Cargar',
+    highlight: 'Solo buscas la carga y viajas con la Orden de Servicio confirmada'
   },
   {
     number: '04',
@@ -128,7 +128,7 @@ export const DRIVER_STEPS: StepItem[] = [
     number: '05',
     title: 'Liquidación al Instante con Código de Entrega',
     shortDesc: 'El receptor suministra el código en destino y el Pago Móvil se liquida de inmediato.',
-    fullDesc: 'Al descargar en destino o finalizar la faena de maquinaria, el receptor o contratante te entrega el código de confirmación. Al ingresarlo en la app, la custodia de pago se libera automáticamente a tu cuenta bancaria.',
+    fullDesc: 'Al descargar en destino o finalizar la faena de maquinaria, el receptor o contratante te entrega el código de confirmación. Al ingresarlo en la app, la Orden de Servicio se liquida a tu cuenta bancaria.',
     icon: 'Wallet',
     badge: 'Pago Móvil Automático',
     highlight: 'Liquidación automática por validación en destino'
@@ -138,15 +138,15 @@ export const DRIVER_STEPS: StepItem[] = [
 // Pilares de Seguridad y Tecnología
 export const SECURITY_PILLARS: PillarItem[] = [
   {
-    id: 'custodia',
-    title: 'Custodia C2P & Doble Validación',
-    subtitle: 'El transportista busca la carga únicamente cuando el dinero está en custodia.',
-    description: 'RVTER actúa como intermediario fiduciario neutral. El cliente deposita el 100% en custodia protegida antes de comenzar la operación. El transportista acude a buscar la carga y comienza el viaje cuando el dinero está en custodia; nunca va a buscar la carga sin antes tener el pago garantizado en custodia. Para la operación se aplican dos niveles: PIN de Cabina en carretera y Código de Entrega en destino para liberar los fondos.',
+    id: 'orden',
+    title: 'Orden de Servicio & Doble Validación',
+    subtitle: 'El transportista busca la carga únicamente cuando la Orden de Servicio está pagada.',
+    description: 'RVTER opera como marketplace comercial bajo mandato mercantil. El cliente paga la Orden de Servicio antes de comenzar la operación. El transportista acude a buscar la carga y comienza el viaje únicamente cuando la Orden de Servicio figura activa; nunca va a buscar la carga sin orden confirmada. Para la operación se aplican dos niveles: PIN de Cabina en carretera y Código de Entrega en destino para autorizar la liquidación.',
     bulletPoints: [
-      'Pago previo obligatorio: el transportista solo acude a cargar con fondos en custodia.',
-      'Cero viajes sin garantía: jamás se busca la carga sin el pago previamente resguardado.',
+      'Orden de Servicio previa: el transportista solo acude a cargar con orden pagada.',
+      'Cero viajes sin orden: jamás se busca la carga sin Orden de Servicio confirmada.',
       'PIN de Cabina: Acceso expedito del chofer a su hoja de ruta y telemetría.',
-      'Código de Entrega en Destino: Liberación irrevocable de fondos al certificar la carga.'
+      'Código de Entrega en Destino: Liquidación al transportista tras certificar la entrega.'
     ],
     icon: 'Lock',
     accentColor: '#2DA933',
@@ -320,12 +320,12 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     category: 'general',
     question: '¿Qué es RVTER y en qué se diferencia de un flete tradicional?',
-    answer: 'RVTER es la plataforma tecnológica que conecta directamente a dueños de carga con transportistas y operadores de maquinaria certificados en toda Venezuela. A diferencia del mercado informal, RVTER garantiza pagos seguros con custodia C2P protegida, rastreo GPS continuo y validación de documentos oficiales.'
+    answer: 'RVTER es el marketplace tecnológico que conecta directamente a dueños de carga con transportistas y operadores de maquinaria certificados en toda Venezuela. A diferencia del mercado informal, RVTER opera con Gestión de Orden de Servicio, rastreo GPS y validación de documentos oficiales.'
   },
   {
     category: 'maquinaria',
     question: '¿Cómo funciona el marketplace de maquinaria pesada en RVTER?',
-    answer: 'RVTER no posee ni arrienda maquinaria propia; funciona como un marketplace tecnológico donde dueños y empresas de maquinaria pesada certificadas publican sus equipos disponibles (Jumbos, Retroexcavadoras, Payloaders, Motoniveladoras, Vibrocompactadores y Grúas). Como cliente o contratista, puedes contactar y cotizar directamente con los propietarios por Jornada (8 horas) o por Horómetro, pactar si incluye operador y combustible, coordinar el traslado en camión Lowboy y resguardar el pago mediante custodia fiduciaria C2P.'
+    answer: 'RVTER no posee ni arrienda maquinaria propia; funciona como un marketplace tecnológico donde dueños y empresas de maquinaria pesada certificadas publican sus equipos disponibles (Jumbos, Retroexcavadoras, Payloaders, Motoniveladoras, Vibrocompactadores y Grúas). Como cliente o contratista, puedes contactar y cotizar directamente con los propietarios por Jornada (8 horas) o por Horómetro, pactar si incluye operador y combustible, coordinar el traslado en camión Lowboy y activar el contrato mediante una Orden de Servicio.'
   },
   {
     category: 'maquinaria',
@@ -334,13 +334,13 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     category: 'pagos',
-    question: '¿Cuándo se realiza el pago y cuándo acude el transportista a buscar la carga?',
-    answer: 'El pago se realiza en su totalidad antes de comenzar el viaje. Al acordar un flete o servicio de maquinaria, el usuario deposita mediante Pago Móvil C2P o transferencia bancaria. Cuando el dinero está confirmado en custodia, el transportista busca la carga y comienza el viaje; el transportista nunca va a buscar la carga sin antes tener el pago en custodia garantizado. Solo cuando el receptor certifica la entrega conforme en destino o culminación de faena mediante el código de entrega, el sistema transfiere los fondos automáticamente.'
+    question: '¿Cuándo se paga la Orden de Servicio y cuándo acude el transportista a buscar la carga?',
+    answer: 'La Orden de Servicio se paga antes de comenzar el viaje para activar la unidad. Al acordar un flete o servicio de maquinaria, el usuario paga la Orden de Servicio mediante Pago Móvil o transferencia bancaria. Cuando la Orden de Servicio está confirmada, el transportista busca la carga y comienza el viaje; el transportista nunca va a buscar la carga sin una Orden de Servicio pagada. Solo cuando el receptor certifica la entrega conforme en destino o culminación de faena mediante el código de entrega, RVTER procesa la liquidación al transportista.'
   },
   {
     category: 'seguridad',
     question: '¿Cuál es la diferencia entre el PIN de Cabina y el Código de Entrega en Destino?',
-    answer: 'El PIN de Cabina es un código temporal que el transportista o dueño de unidad genera para que el chofer acceda de inmediato al Modo Cabina en carretera sin compartir credenciales. El Código de Entrega en Destino es el código que el receptor entrega al chofer al verificar la carga; al ingresarlo en la app, se valida la descarga y se liberan automáticamente los fondos en custodia de pago.'
+    answer: 'El PIN de Cabina es un código temporal que el transportista o dueño de unidad genera para que el chofer acceda de inmediato al Modo Cabina en carretera sin compartir credenciales. El Código de Entrega en Destino es el código que el receptor entrega al chofer al verificar la carga; al ingresarlo en la app, se valida la descarga y se autoriza la liquidación de la Orden de Servicio.'
   },
   {
     category: 'conductores',

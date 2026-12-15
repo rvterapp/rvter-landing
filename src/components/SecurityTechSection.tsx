@@ -5,14 +5,14 @@ import { FormattedRvterText } from './RvterLogo';
 import { useLanguage } from '../context/LanguageContext';
 
 export const SecurityTechSection: React.FC = () => {
-  const [selectedPillarId, setSelectedPillarId] = useState<string>('custodia');
+  const [selectedPillarId, setSelectedPillarId] = useState<string>('orden');
   const { language, t } = useLanguage();
 
   const selectedPillar = t.security.pillars.find(p => p.id === selectedPillarId) || t.security.pillars[0];
 
   const getPillarIcon = (id: string) => {
     switch (id) {
-      case 'custodia': return <Lock className="w-6 h-6" />;
+      case 'orden': return <Lock className="w-6 h-6" />;
       case 'gps': return <Radio className="w-6 h-6" />;
       case 'guias': return <QrCode className="w-6 h-6" />;
       default: return <ShieldCheck className="w-6 h-6" />;
@@ -21,7 +21,7 @@ export const SecurityTechSection: React.FC = () => {
 
   const getPillarColor = (id: string) => {
     switch (id) {
-      case 'custodia': return '#2DA933';
+      case 'orden': return '#2DA933';
       case 'gps': return '#3B82F6';
       case 'guias': return '#F59E0B';
       default: return '#2DA933';
@@ -145,16 +145,16 @@ export const SecurityTechSection: React.FC = () => {
                     {language === 'es' ? 'Resumen' : 'Summary'}
                   </div>
                   <div className="text-lg font-black text-[#0F172A] mt-1">
-                    {language === 'es' ? 'Pago en custodia bancaria' : 'Payment in bank custody'}
+                    {language === 'es' ? 'Gestión de Orden de Servicio' : 'Service Order Management'}
                   </div>
                 </div>
                 <div className="p-3.5 rounded-xl bg-slate-50/80 text-left text-xs text-slate-700 space-y-2.5 border border-slate-100">
                   <div className="flex justify-between">
                     <span className="text-slate-500">
-                      {language === 'es' ? 'Pago:' : 'Payment:'}
+                      {language === 'es' ? 'Contratación:' : 'Booking:'}
                     </span>
                     <span className="text-[#1F7A25] font-bold">
-                      {language === 'es' ? 'Custodia bancaria' : 'Bank custody'}
+                      {language === 'es' ? 'Orden de Servicio' : 'Service Order'}
                     </span>
                   </div>
                   <div className="flex justify-between">

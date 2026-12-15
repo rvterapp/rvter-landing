@@ -32,10 +32,10 @@ const FLOW_STEPS: FlowStep[] = [
   },
   {
     id: 3,
-    title: '3. Custodia de Pago C2P',
-    subtitle: 'Pago resguardado en custodia neutral',
+    title: '3. Pago de Orden de Servicio',
+    subtitle: 'Orden pagada para activar la unidad',
     duration: 5,
-    description: 'El dinero queda bloqueado de forma neutral y segura antes de iniciar viaje.'
+    description: 'El usuario activa el viaje pagando la Orden de Servicio antes de despachar la unidad.'
   },
   {
     id: 4,
@@ -271,7 +271,7 @@ export const FlowVideoSimulator: React.FC = () => {
                       </motion.div>
                     )}
 
-                    {/* STAGE 3: Custodia C2P */}
+                    {/* STAGE 3: Orden de Servicio */}
                     {currentStep === 2 && (
                       <motion.div
                         key="step-3"
@@ -287,14 +287,14 @@ export const FlowVideoSimulator: React.FC = () => {
                           </div>
 
                           <div>
-                            <div className="text-[11px] text-slate-500">Custodia Neutral C2P Activada</div>
+                            <div className="text-[11px] text-slate-500">Orden de Servicio Activada</div>
                             <div className="text-xl font-black text-[#0F172A] mt-0.5">$ 340.00 USD</div>
-                            <div className="text-[10px] text-[#2DA933] font-semibold">Fondos Protegidos en Custodia</div>
+                            <div className="text-[10px] text-[#2DA933] font-semibold">Orden de Servicio Pagada</div>
                           </div>
 
                           <div className="p-2.5 rounded-xl bg-slate-50 text-[10px] text-slate-600 text-left flex items-start gap-2 border border-slate-200">
                             <CheckCircle2 className="w-4 h-4 text-[#2DA933] shrink-0 mt-0.5" />
-                            <span>Fondos debitados y resguardados. El chofer inicia viaje con pago 100% garantizado.</span>
+                            <span>Orden confirmada en RVTER. El transportista inicia el viaje con su liquidación asegurada al entregar.</span>
                           </div>
                         </div>
                       </motion.div>

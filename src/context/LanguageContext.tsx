@@ -45,7 +45,7 @@ export interface Translations {
     titleHighlight: string;
     subtitlePart1: string;
     subtitleHighlight: string;
-    badgeEscrow: string;
+    badgeServiceOrder: string;
     badgeCoverage: string;
     phoneAlt: string;
     // Left Cards
@@ -121,20 +121,20 @@ const translationsData: Record<Language, Translations> = {
     hero: {
       titlePrefix: 'El Control De Tu Carga',
       titleHighlight: 'Paso a Paso',
-      subtitlePart1: 'El marketplace donde dueños de carga conectan con transportistas y maquinaria en Venezuela, con pago previo en custodia bancaria y la meta de',
+      subtitlePart1: 'El marketplace donde dueños de carga conectan con transportistas y maquinaria en Venezuela, con activación por Orden de Servicio y la meta de',
       subtitleHighlight: 'Cero Retornos Vacíos',
-      badgeEscrow: 'Pago en custodia bancaria',
+      badgeServiceOrder: 'Gestión de Orden de Servicio',
       badgeCoverage: 'Cobertura Nacional',
-      phoneAlt: 'App RVTER - Seguimiento del viaje y pago reservado hasta la entrega',
-      left1Title: 'Pago en Custodia Bancaria',
+      phoneAlt: 'App RVTER - Seguimiento del viaje y Orden de Servicio activa hasta la entrega',
+      left1Title: 'Orden de Servicio Pagada',
       left1Badge: 'Ahora',
-      left1Desc: 'Fondos en custodia bancaria antes de cargar. El chofer sale con el pago confirmado.',
+      left1Desc: 'Orden de Servicio confirmada antes de cargar. El transportista sale con su liquidación asegurada al entregar.',
       left2Title: 'Ruta: Barquisimeto → Caracas',
       left2Badge: 'En Ruta',
       left2Desc: 'Ubicación registrada al llegar al destino.',
       left3Title: 'Regla de Seguridad',
       left3Badge: 'Estricta',
-      left3Desc: 'El transportista nunca va a buscar la carga sin pago en custodia bancaria.',
+      left3Desc: 'El transportista nunca va a buscar la carga sin una Orden de Servicio pagada.',
       right1Title: 'Jumbo CAT 320D Contratado',
       right1Badge: 'Maquinaria',
       right1Desc: 'Cotización por horómetro directo con el propietario.',
@@ -176,14 +176,14 @@ const translationsData: Record<Language, Translations> = {
         },
         {
           number: '03',
-          title: 'Paga con custodia bancaria',
-          shortDesc: 'Pagas antes de iniciar y el dinero queda en custodia bancaria.',
-          fullDesc: 'Pagas por Pago Móvil C2P o transferencia bancaria antes de iniciar. El pago queda retenido en una institución bancaria autorizada y solo se libera cuando tú lo autorizas con tu código de entrega. El transportista acude a buscar la carga cuando el pago está confirmado en custodia bancaria.',
-          badge: 'Pago previo al viaje',
-          highlight: 'El transportista busca la carga con el pago confirmado en custodia bancaria',
-          you: 'Pagas el monto acordado por Pago Móvil C2P o transferencia.',
-          rvter: 'Confirma el pago en custodia bancaria y habilita al transportista.',
-          payment: 'Queda retenido en el banco hasta que confirmes la entrega.'
+          title: 'Activa tu Orden de Servicio',
+          shortDesc: 'Pagas la Orden de Servicio antes de iniciar para activar la unidad.',
+          fullDesc: 'Pagas tu Orden de Servicio por Pago Móvil o transferencia bancaria antes de iniciar el traslado. La liquidación comercial al transportista solo se procesa cuando tú confirmas la entrega con tu código en destino. El transportista acude a buscar la carga únicamente cuando la Orden de Servicio está pagada.',
+          badge: 'Activación de Orden',
+          highlight: 'El transportista busca la carga con la Orden de Servicio pagada',
+          you: 'Pagas la Orden de Servicio acordada por Pago Móvil o transferencia.',
+          rvter: 'Confirma tu Orden de Servicio y habilita al transportista para cargar.',
+          payment: 'La liquidación al transportista se procesa al confirmar la entrega.'
         },
         {
           number: '04',
@@ -194,18 +194,18 @@ const translationsData: Record<Language, Translations> = {
           highlight: 'Ubicación registrada al llegar al destino',
           you: 'Esperas la entrega en el destino acordado.',
           rvter: 'Registra la ubicación del transportista al llegar.',
-          payment: 'El pago sigue retenido durante todo el viaje.'
+          payment: 'Tu Orden de Servicio permanece activa durante todo el viaje.'
         },
         {
           number: '05',
           title: 'Confirma con tu código',
           shortDesc: 'Entrega el código en destino para dar por recibida la carga.',
-          fullDesc: 'Al recibir la carga a satisfacción o certificar la faena, entregas el código de entrega al transportista. Con ese código le indicas a RVTER que libere los fondos retenidos al transportista.',
+          fullDesc: 'Al recibir la carga a satisfacción o certificar la faena, entregas el código de entrega al transportista. Con ese código autorizas a RVTER a liquidar la Orden de Servicio al transportista.',
           badge: 'Código de entrega',
-          highlight: 'Tú autorizas la liberación con tu código',
+          highlight: 'Tú autorizas la liquidación con tu código',
           you: 'Verificas la carga o la faena y entregas el código de entrega.',
-          rvter: 'Valida tu código y libera el pago que autorizaste.',
-          payment: 'Se liberan los fondos; el plazo depende de la institución bancaria.'
+          rvter: 'Valida tu código y procesa la liquidación al transportista.',
+          payment: 'Se liquida el servicio; el plazo de acreditación depende del banco.'
         }
       ],
       driverSteps: [
@@ -233,14 +233,14 @@ const translationsData: Record<Language, Translations> = {
         },
         {
           number: '03',
-          title: 'Sal a cargar con el pago confirmado',
-          shortDesc: 'Vas al origen cuando el pago ya está en custodia bancaria.',
-          fullDesc: 'Antes de mover tu unidad, verás que el cliente ya pagó y que el monto está en custodia bancaria. Solo vas a buscar la carga con el pago confirmado. Con tu PIN de Cabina temporal accedes a tu hoja de ruta.',
-          badge: 'Pago previo confirmado',
-          highlight: 'Sales a cargar con el pago confirmado en custodia bancaria',
-          you: 'Esperas la confirmación del pago antes de ir al origen.',
-          rvter: 'Confirma el pago en custodia bancaria y te da acceso a la hoja de ruta con tu PIN de Cabina.',
-          payment: 'El dinero está retenido en el banco; lo recibes al confirmarse la entrega.'
+          title: 'Sal a cargar con Orden de Servicio pagada',
+          shortDesc: 'Vas al origen cuando la Orden de Servicio ya está pagada en RVTER.',
+          fullDesc: 'Antes de mover tu unidad, verás que el cliente ya pagó la Orden de Servicio en RVTER. Solo vas a buscar la carga con la orden confirmada. Con tu PIN de Cabina temporal accedes a tu hoja de ruta.',
+          badge: 'Orden pagada',
+          highlight: 'Sales a cargar con la Orden de Servicio pagada y confirmada',
+          you: 'Esperas la confirmación de la Orden de Servicio antes de ir al origen.',
+          rvter: 'Confirma la Orden de Servicio pagada y te da acceso a la hoja de ruta con tu PIN de Cabina.',
+          payment: 'La Orden de Servicio ya está pagada; recibes tu liquidación al confirmarse la entrega.'
         },
         {
           number: '04',
@@ -251,39 +251,39 @@ const translationsData: Record<Language, Translations> = {
           highlight: 'Revisión de la guía y ubicación al llegar',
           you: 'Revisas la guía, conduces y registras tu llegada.',
           rvter: 'Guarda la guía junto a la orden y registra tu ubicación al llegar.',
-          payment: 'El pago sigue retenido mientras viajas.'
+          payment: 'Tu Orden de Servicio permanece activa mientras viajas.'
         },
         {
           number: '05',
           title: 'Cobra con el código de entrega',
-          shortDesc: 'El receptor te da el código en destino: con él autoriza tu pago.',
-          fullDesc: 'Al descargar en destino o finalizar la faena, el receptor o contratante te entrega el código de confirmación. Al ingresarlo en la app se cumple la autorización del cliente y RVTER libera el pago a tu cuenta bancaria.',
-          badge: 'Liberación por código',
-          highlight: 'Liberación autorizada por el cliente con su código',
+          shortDesc: 'El receptor te da el código en destino: con él autoriza tu liquidación.',
+          fullDesc: 'Al descargar en destino o finalizar la faena, el receptor o contratante te entrega el código de confirmación. Al ingresarlo en la app se valida la entrega y RVTER liquida el pago a tu cuenta bancaria.',
+          badge: 'Liquidación por código',
+          highlight: 'Liquidación autorizada por el cliente con su código',
           you: 'Ingresas en la app el código que te entrega el receptor.',
-          rvter: 'Valida el código del cliente y libera tu pago.',
-          payment: 'El banco acredita tu cuenta; el plazo depende de la institución.'
+          rvter: 'Valida el código del cliente y procesa tu liquidación.',
+          payment: 'Se acredita en tu cuenta bancaria registrada.'
         }
       ]
     },
     security: {
       badge: 'Infraestructura Tecnológica & Seguridad',
       title: 'Tecnología robusta diseñada para las carreteras de Venezuela',
-      desc: 'Custodia bancaria del pago, ubicación al llegar al destino y revisión de guías de movilización.',
+      desc: 'Gestión de Orden de Servicio, ubicación al llegar al destino y revisión de guías de movilización.',
       pillars: [
         {
-          id: 'custodia',
-          title: 'Custodia bancaria y doble validación',
-          subtitle: 'El transportista busca la carga cuando el pago está confirmado en custodia bancaria.',
-          description: 'El pago queda retenido en una institución bancaria autorizada y solo se libera cuando el cliente lo autoriza con su Código de Entrega. El cliente paga antes de comenzar la operación y el transportista busca la carga con el pago confirmado. Se aplican dos niveles de validación: PIN de Cabina en carretera y Código de Entrega en destino para liberar los fondos.',
+          id: 'orden',
+          title: 'Orden de Servicio y doble validación',
+          subtitle: 'El transportista busca la carga cuando la Orden de Servicio está pagada y activa.',
+          description: 'Cada contratación en el marketplace se respalda con una Orden de Servicio pagada antes de iniciar la operación, cuya liquidación al transportista se procesa cuando el cliente confirma la entrega con su Código de Entrega. Se aplican dos niveles de validación operativa: PIN de Cabina en carretera y Código de Entrega en destino.',
           bulletPoints: [
-            'Pago previo obligatorio: el transportista acude a cargar con el pago confirmado en custodia bancaria.',
-            'Sin pago confirmado no se inicia el viaje.',
+            'Orden de Servicio pagada: el transportista solo acude a cargar con la orden confirmada.',
+            'Sin Orden de Servicio activa no se inicia el viaje.',
             'PIN de Cabina: acceso del chofer a su hoja de ruta.',
-            'Código de Entrega en Destino: con él, el cliente autoriza la liberación de los fondos.'
+            'Código de Entrega en Destino: con él, el cliente confirma la entrega y autoriza la liquidación.'
           ],
-          statLabel: 'Pago',
-          statValue: 'Custodia'
+          statLabel: 'Gestión',
+          statValue: 'Orden'
         },
         {
           id: 'gps',
@@ -318,10 +318,10 @@ const translationsData: Record<Language, Translations> = {
     faq: {
       badge: 'Resolución de Dudas',
       title: 'Preguntas Frecuentes',
-      desc: 'Todo lo que necesitas saber sobre pagos en custodia bancaria, contratación de maquinaria y seguridad vial en RVTER.',
+      desc: 'Todo lo que necesitas saber sobre Órdenes de Servicio, contratación de maquinaria y seguridad vial en RVTER.',
       catAll: 'Todas',
       catGeneral: 'General',
-      catPayments: 'Pagos y Custodia',
+      catPayments: 'Órdenes y Pagos',
       catSecurity: 'Seguridad y Ubicación',
       catDrivers: 'Transportistas',
       catMachinery: 'Maquinaria',
@@ -329,12 +329,12 @@ const translationsData: Record<Language, Translations> = {
         {
           category: 'general',
           question: '¿Qué es RVTER y en qué se diferencia de un flete tradicional?',
-          answer: 'RVTER es la plataforma tecnológica que conecta directamente a dueños de carga con transportistas y operadores de maquinaria verificados en toda Venezuela. A diferencia del mercado informal, RVTER ofrece pago previo en custodia bancaria, registro de ubicación al llegar y revisión de documentos.'
+          answer: 'RVTER es el marketplace tecnológico que conecta directamente a dueños de carga con transportistas y operadores de maquinaria verificados en toda Venezuela. A diferencia del mercado informal, RVTER opera con Gestión de Orden de Servicio, registro de ubicación al llegar y revisión de documentos.'
         },
         {
           category: 'maquinaria',
           question: '¿Cómo funciona el marketplace de maquinaria pesada en RVTER?',
-          answer: 'RVTER no posee ni arrienda maquinaria propia; funciona como un marketplace tecnológico donde dueños y empresas de maquinaria pesada verificadas publican sus equipos disponibles (Jumbos, Retroexcavadoras, Payloaders, Motoniveladoras, Vibrocompactadores y Grúas). Como cliente o contratista, puedes contactar y cotizar directamente con los propietarios por Jornada (8 horas) o por Horómetro, pactar si incluye operador y combustible, coordinar el traslado en camión Lowboy y resguardar el pago en custodia bancaria.'
+          answer: 'RVTER no posee ni arrienda maquinaria propia; funciona como un marketplace tecnológico donde dueños y empresas de maquinaria pesada verificadas publican sus equipos disponibles (Jumbos, Retroexcavadoras, Payloaders, Motoniveladoras, Vibrocompactadores y Grúas). Como cliente o contratista, puedes contactar y cotizar directamente con los propietarios por Jornada (8 horas) o por Horómetro, pactar si incluye operador y combustible, coordinar el traslado en camión Lowboy y activar el contrato mediante una Orden de Servicio con liquidación por jornada validada.'
         },
         {
           category: 'maquinaria',
@@ -343,8 +343,8 @@ const translationsData: Record<Language, Translations> = {
         },
         {
           category: 'pagos',
-          question: '¿Cuándo se realiza el pago y cuándo acude el transportista a buscar la carga?',
-          answer: 'El pago se realiza en su totalidad antes de comenzar el viaje. Al acordar un flete o servicio de maquinaria, el usuario deposita mediante Pago Móvil C2P o transferencia bancaria. Cuando el dinero está confirmado en custodia bancaria, el transportista busca la carga y comienza el viaje; el transportista nunca va a buscar la carga sin antes tener el pago confirmado en custodia bancaria. Solo cuando el receptor certifica la entrega conforme en destino o culminación de faena mediante el código de entrega, el cliente le indica a RVTER que libere los fondos.'
+          question: '¿Cuándo se paga la Orden de Servicio y cuándo acude el transportista a buscar la carga?',
+          answer: 'La Orden de Servicio se paga antes de comenzar el viaje para activar la unidad. Al acordar un flete o servicio de maquinaria, el usuario paga la Orden de Servicio mediante Pago Móvil o transferencia bancaria. Únicamente cuando la Orden de Servicio figura pagada y confirmada, el transportista acude a buscar la carga e inicia el viaje. Una vez que el receptor certifica la entrega conforme en destino o la culminación de la jornada mediante el código de entrega, RVTER procesa la liquidación al transportista.'
         },
         {
           category: 'seguridad',
@@ -380,7 +380,7 @@ const translationsData: Record<Language, Translations> = {
     },
     footer: {
       slogan: 'CARGAS PROTEGIDAS, PAGOS SEGUROS Y RUTAS LLENAS.',
-      desc: 'Marketplace tecnológico de transporte de carga y alquiler de maquinaria pesada en Venezuela, con pago previo en custodia bancaria y registro de ubicación al llegar.',
+      desc: 'Marketplace tecnológico de transporte de carga y alquiler de maquinaria pesada en Venezuela, con Gestión de Orden de Servicio y registro de ubicación al llegar.',
       navTitle: 'Navegación',
       legalTitle: 'Legal y Transparencia',
       terms: 'Términos y Condiciones',
@@ -401,20 +401,20 @@ const translationsData: Record<Language, Translations> = {
     hero: {
       titlePrefix: 'Step-by-Step Control',
       titleHighlight: 'Of Your Cargo',
-      subtitlePart1: 'The marketplace connecting cargo owners with verified carriers and heavy machinery in Venezuela, with advance payment in bank custody and the goal of',
+      subtitlePart1: 'The marketplace connecting cargo owners with verified carriers and heavy machinery in Venezuela, with Service Order activation and the goal of',
       subtitleHighlight: 'Zero Empty Returns',
-      badgeEscrow: 'Payment in bank custody',
+      badgeServiceOrder: 'Service Order Management',
       badgeCoverage: 'National Coverage',
-      phoneAlt: 'RVTER app - Trip tracking and payment held until delivery',
-      left1Title: 'Payment in Bank Custody',
+      phoneAlt: 'RVTER app - Trip tracking and active Service Order until delivery',
+      left1Title: 'Paid Service Order',
       left1Badge: 'Now',
-      left1Desc: 'Funds in bank custody before loading. Driver departs with payment confirmed.',
+      left1Desc: 'Service Order confirmed before loading. Driver departs with payout settled upon delivery.',
       left2Title: 'Route: Barquisimeto → Caracas',
       left2Badge: 'En Route',
       left2Desc: 'Location recorded on arrival at the destination.',
       left3Title: 'Security Rule',
       left3Badge: 'Strict',
-      left3Desc: 'The carrier never picks up cargo without payment in bank custody.',
+      left3Desc: 'The carrier never picks up cargo without a paid Service Order.',
       right1Title: 'CAT 320D Excavator Hired',
       right1Badge: 'Machinery',
       right1Desc: 'Direct hour-meter quoting directly with the verified owner.',
@@ -456,14 +456,14 @@ const translationsData: Record<Language, Translations> = {
         },
         {
           number: '03',
-          title: 'Pay into bank custody',
-          shortDesc: 'You pay before the trip and the money stays in bank custody.',
-          fullDesc: 'Pay via C2P Mobile Payment or bank transfer before the trip starts. The payment is held at an authorized bank and is released only when you authorize it with your delivery code. The carrier heads to the pickup once the payment is confirmed in bank custody.',
-          badge: 'Pre-trip payment',
-          highlight: 'The carrier picks up the cargo with payment confirmed in bank custody',
-          you: 'You pay the agreed amount via C2P Mobile Payment or bank transfer.',
-          rvter: 'Confirms the payment in bank custody and clears the carrier to go.',
-          payment: 'It stays held at the bank until you confirm delivery.'
+          title: 'Activate your Service Order',
+          shortDesc: 'You pay the Service Order before the trip to dispatch the unit.',
+          fullDesc: 'Pay your Service Order via Mobile Payment or bank transfer before the trip starts. Commercial settlement to the carrier is processed only once you confirm delivery with your destination code. The carrier heads to pickup once the Service Order is confirmed.',
+          badge: 'Service Order activation',
+          highlight: 'The carrier picks up the cargo with a confirmed Service Order',
+          you: 'You pay the agreed Service Order via Mobile Payment or bank transfer.',
+          rvter: 'Confirms your Service Order and clears the carrier to load.',
+          payment: 'Carrier settlement is processed once you confirm delivery.'
         },
         {
           number: '04',
@@ -474,18 +474,18 @@ const translationsData: Record<Language, Translations> = {
           highlight: 'Location recorded on arrival',
           you: 'You wait for delivery at the agreed destination.',
           rvter: 'Records the carrier location on arrival.',
-          payment: 'The payment stays held for the whole trip.'
+          payment: 'Your Service Order remains active throughout the trip.'
         },
         {
           number: '05',
           title: 'Confirm with your code',
           shortDesc: 'Share the code at destination to confirm receipt.',
-          fullDesc: 'Once the cargo is received in good condition or the job is certified, you give the delivery code to the carrier. With that code you tell RVTER to release the held funds to the carrier.',
+          fullDesc: 'Once the cargo is received in good condition or the shift is certified, you give the delivery code to the carrier. With that code you authorize RVTER to settle the Service Order to the carrier.',
           badge: 'Delivery code',
-          highlight: 'You authorize the release with your code',
+          highlight: 'You authorize settlement with your code',
           you: 'You verify the cargo or the job and give the delivery code.',
-          rvter: 'Validates your code and releases the payment you authorized.',
-          payment: 'The bank releases the funds; timing depends on the bank.'
+          rvter: 'Validates your code and processes carrier settlement.',
+          payment: 'Settlement is sent to the carrier; bank clearing times apply.'
         }
       ],
       driverSteps: [
@@ -513,14 +513,14 @@ const translationsData: Record<Language, Translations> = {
         },
         {
           number: '03',
-          title: 'Head out with payment confirmed',
-          shortDesc: 'You go to pickup once payment is in bank custody.',
-          fullDesc: 'Before moving your unit you will see that the client has paid and that the amount is in bank custody. You only head to pick up the cargo with payment confirmed. Your temporary Cabin PIN gives you access to your route sheet.',
-          badge: 'Payment confirmed first',
-          highlight: 'You head out with payment confirmed in bank custody',
-          you: 'You wait for payment confirmation before going to pickup.',
-          rvter: 'Confirms the payment in bank custody and gives you the route sheet with your Cabin PIN.',
-          payment: 'The money is held at the bank; you receive it once delivery is confirmed.'
+          title: 'Head out with a paid Service Order',
+          shortDesc: 'You go to pickup once the Service Order is paid on RVTER.',
+          fullDesc: 'Before moving your unit you will see that the client has paid the Service Order on RVTER. You only head to pick up the cargo once the order is confirmed. Your temporary Cabin PIN gives you access to your route sheet.',
+          badge: 'Service Order paid',
+          highlight: 'You head out with a confirmed, paid Service Order',
+          you: 'You wait for Service Order confirmation before going to pickup.',
+          rvter: 'Confirms the paid Service Order and gives you the route sheet with your Cabin PIN.',
+          payment: 'The Service Order is paid upfront; your settlement is processed upon confirmed delivery.'
         },
         {
           number: '04',
@@ -531,39 +531,39 @@ const translationsData: Record<Language, Translations> = {
           highlight: 'Guide review and location on arrival',
           you: 'You review the guide, drive and record your arrival.',
           rvter: 'Stores the guide with the order and records your location on arrival.',
-          payment: 'The payment stays held while you travel.'
+          payment: 'Your Service Order stays active while you travel.'
         },
         {
           number: '05',
           title: 'Get paid with the delivery code',
-          shortDesc: 'The receiver gives you the code at destination: it authorizes your payment.',
-          fullDesc: 'On unloading at destination or finishing the job, the receiver or client gives you the confirmation code. When you enter it in the app, the client authorization is fulfilled and RVTER releases the payment to your bank account.',
-          badge: 'Release by code',
-          highlight: 'Release authorized by the client with their code',
+          shortDesc: 'The receiver gives you the code at destination: it authorizes your settlement.',
+          fullDesc: 'On unloading at destination or finishing the shift, the receiver or client gives you the confirmation code. When you enter it in the app, delivery is verified and RVTER settles payment to your bank account.',
+          badge: 'Settlement by code',
+          highlight: 'Settlement authorized by the client with their code',
           you: 'You enter in the app the code the receiver gives you.',
-          rvter: 'Validates the client code and releases your payment.',
-          payment: 'The bank credits your account; timing depends on the bank.'
+          rvter: 'Validates the client code and settles your payment.',
+          payment: 'Credited to your registered bank account.'
         }
       ]
     },
     security: {
       badge: 'Technology Infrastructure & Security',
       title: 'Resilient technology built for Venezuelan roads',
-      desc: 'Bank custody of the payment, location on arrival at the destination and review of mobilization guides.',
+      desc: 'Service Order Management, location on arrival at destination, and review of mobilization guides.',
       pillars: [
         {
-          id: 'custodia',
-          title: 'Bank custody and dual validation',
-          subtitle: 'The carrier picks up the cargo once payment is confirmed in bank custody.',
-          description: 'The payment is held at an authorized bank and is released only when the client authorizes it with the Delivery Code. The client pays before the operation begins and the carrier picks up the cargo with payment confirmed. Two validation levels apply: Cabin PIN on the road and Delivery Code at destination to release the funds.',
+          id: 'orden',
+          title: 'Service Order and dual validation',
+          subtitle: 'The carrier picks up the cargo once the Service Order is paid and active.',
+          description: 'Every booking on the marketplace is backed by a Service Order paid before the operation begins, with carrier settlement processed once the client confirms delivery using the Delivery Code. Two operational validation levels apply: Cabin PIN on the road and Delivery Code at destination.',
           bulletPoints: [
-            'Mandatory advance payment: the carrier goes to load with payment confirmed in bank custody.',
-            'No confirmed payment, no trip.',
+            'Paid Service Order: the carrier goes to load only once the order is confirmed.',
+            'No active Service Order, no trip.',
             'Cabin PIN: driver access to the route sheet.',
-            'Destination Delivery Code: with it, the client authorizes the release of the funds.'
+            'Destination Delivery Code: with it, the client confirms delivery and authorizes settlement.'
           ],
-          statLabel: 'Payment',
-          statValue: 'Custody'
+          statLabel: 'Management',
+          statValue: 'Order'
         },
         {
           id: 'gps',
@@ -598,10 +598,10 @@ const translationsData: Record<Language, Translations> = {
     faq: {
       badge: 'Frequently Asked Questions',
       title: 'Common Questions',
-      desc: 'Everything you need to know about bank-custody payments, equipment rental, and highway security on RVTER.',
+      desc: 'Everything you need to know about Service Orders, equipment rental, and highway security on RVTER.',
       catAll: 'All',
       catGeneral: 'General',
-      catPayments: 'Payments & Custody',
+      catPayments: 'Orders & Payments',
       catSecurity: 'Security & Location',
       catDrivers: 'Carriers',
       catMachinery: 'Heavy Machinery',
@@ -609,12 +609,12 @@ const translationsData: Record<Language, Translations> = {
         {
           category: 'general',
           question: 'What is RVTER and how does it differ from traditional freight?',
-          answer: 'RVTER is the technology platform connecting cargo owners directly with verified carriers and heavy machinery operators across Venezuela. Unlike informal middlemen, RVTER offers advance payment in bank custody, location recording on arrival, and document review.'
+          answer: 'RVTER is the digital marketplace connecting cargo owners directly with verified carriers and heavy machinery operators across Venezuela. Unlike informal middlemen, RVTER operates with Service Order Management, location recording on arrival, and document review.'
         },
         {
           category: 'maquinaria',
           question: 'How does the heavy machinery marketplace work on RVTER?',
-          answer: 'RVTER does not own or rent its own machines; it functions as a digital marketplace where verified equipment owners list available units (Excavators, Backhoes, Wheel Loaders, Motor Graders, Compactors, and Cranes). As a client, you quote directly with owners per 8-hour shift or per hour-meter, agree on operator and fuel inclusion, arrange lowboy transport, and hold the payment in bank custody.'
+          answer: 'RVTER does not own or rent its own machines; it functions as a digital marketplace where verified equipment owners list available units (Excavators, Backhoes, Wheel Loaders, Motor Graders, Compactors, and Cranes). As a client, you quote directly with owners per 8-hour shift or per hour-meter, agree on operator and fuel inclusion, arrange lowboy transport, and activate the contract via a Service Order settled per validated shift.'
         },
         {
           category: 'maquinaria',
@@ -623,8 +623,8 @@ const translationsData: Record<Language, Translations> = {
         },
         {
           category: 'pagos',
-          question: 'When is payment made, and when does the carrier head to pick up the load?',
-          answer: 'Full payment is made before the trip begins. When booking freight or machinery, the user deposits funds via C2P Mobile Payment or wire transfer. Only when the money is confirmed in bank custody does the carrier drive to load. Once delivery is certified with the delivery code, the client tells RVTER to release the funds.'
+          question: 'When is the Service Order paid, and when does the carrier head to pick up the load?',
+          answer: 'The Service Order is paid before the trip begins to activate the unit. When booking freight or machinery, the user pays the Service Order via Mobile Payment or bank transfer. Only once the Service Order is confirmed and paid does the carrier drive to load. Once delivery is certified with the delivery code, RVTER processes settlement to the carrier.'
         },
         {
           category: 'seguridad',
@@ -660,7 +660,7 @@ const translationsData: Record<Language, Translations> = {
     },
     footer: {
       slogan: 'PROTECTED CARGO, SECURE PAYMENTS AND FULL ROUTES.',
-      desc: 'A freight transportation and heavy machinery marketplace in Venezuela, with advance payment in bank custody and location recording on arrival.',
+      desc: 'A freight transportation and heavy machinery marketplace in Venezuela, with Service Order Management and location recording on arrival.',
       navTitle: 'Navigation',
       legalTitle: 'Legal & Compliance',
       terms: 'Terms & Conditions',

@@ -41,7 +41,7 @@ export const HeroSection: React.FC = () => {
           <div className="flex flex-wrap items-center justify-center gap-3 pt-3">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-50 border border-slate-200/90 text-xs font-bold text-slate-800 shadow-sm">
               <ShieldCheck className="w-4 h-4 text-[#1F7A25]" />
-              <span>{t.hero.badgeEscrow}</span>
+              <span>{t.hero.badgeServiceOrder}</span>
             </div>
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-50 border border-slate-200/90 text-xs font-bold text-slate-800 shadow-sm">
               <CheckCircle2 className="w-4 h-4 text-blue-600" />
@@ -67,7 +67,7 @@ export const HeroSection: React.FC = () => {
             {/* Left Column Satellite Cards (3 Cards) */}
             <div className="lg:col-span-4 space-y-4 order-2 lg:order-1 text-left">
               
-              {/* Card Left 1: Custodia C2P Confirmada */}
+              {/* Card Left 1: Orden de Servicio Confirmada */}
               <motion.div
                 initial={{ opacity: 0, x: -30 }}
                 animate={{ opacity: 1, x: 0 }}
